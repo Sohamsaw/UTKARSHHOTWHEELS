@@ -135,7 +135,7 @@
                     SMART CART <span class="text-xs font-bold text-white bg-brandBlue px-3 py-1 rounded-full border-2 border-slate-900 font-mono">ENTERPRISE OS</span>
                 </h1>
                 <p class="text-xs font-bold text-slate-600 flex items-center gap-2 mt-0.5">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse border border-slate-900"></span> Hardware Barcode Reader Active
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse border border-slate-900"></span> Hardware Barcode Reader Always Active
                 </p>
             </div>
         </div>
@@ -172,28 +172,23 @@
                 <div class="pop-card bg-white p-5 sm:p-6">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="font-heading text-lg font-black text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-barcode text-brandRed"></i> Barcode Reader Interface
+                            <i class="fa-solid fa-barcode text-brandRed"></i> Barcode Reader Engine
                         </h2>
                         <button onclick="toggleCameraBackupView()" id="cameraToggleBtn" class="pop-btn bg-slate-900 text-brandYellow text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                             <i class="fa-solid fa-camera"></i> Backup Camera
                         </button>
                     </div>
 
-                    <!-- PRIMARY HARDWARE BARCODE GUN LISTENER DISPLAY -->
-                    <div id="hardwareReaderBox" class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-6 text-center shadow-[4px_4px_0px_#0F172A]">
-                        <div class="w-16 h-16 bg-brandYellow border-3 border-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl text-slate-900 shadow-[3px_3px_0px_#0F172A] animate-pulse">
+                    <!-- ALWAYS ACTIVE BACKGROUND HARDWARE SCANNER DISPLAY -->
+                    <div id="hardwareReaderBox" class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-8 text-center shadow-[4px_4px_0px_#0F172A]">
+                        <div class="w-20 h-20 bg-brandYellow border-3 border-slate-900 rounded-3xl mx-auto mb-4 flex items-center justify-center text-4xl text-slate-900 shadow-[4px_4px_0px_#0F172A] animate-pulse">
                             <i class="fa-solid fa-barcode"></i>
                         </div>
-                        <h3 class="font-heading font-black text-lg text-slate-900 mb-1">Hardware Reader Ready</h3>
-                        <p class="text-xs font-bold text-slate-600 mb-4">Point your barcode scanner at printed tags to instantly add items to the cart.</p>
-                        
-                        <div class="flex gap-2">
-                            <input type="text" id="manualCodeInput" placeholder="Scan or enter Product ID (e.g. 38678169106)..." 
-                                   class="w-full px-4 py-3 bg-white text-slate-900 font-mono font-black border-3 border-slate-900 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brandRed">
-                            <button onclick="handleManualScan()" class="pop-btn bg-brandBlue text-white px-5 py-3 rounded-xl font-heading font-black text-xs">
-                                SCAN
-                            </button>
+                        <h3 class="font-heading font-black text-xl text-slate-900 mb-2">Scanner Always Active</h3>
+                        <div class="inline-flex items-center gap-2 bg-emerald-500 text-white font-mono font-bold text-xs px-3.5 py-1.5 rounded-full border-2 border-slate-900 shadow-[2px_2px_0px_#0F172A] mb-3">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> LISTENING FOR SCANNER...
                         </div>
+                        <p class="text-xs font-bold text-slate-600">Point any hardware barcode scanner directly at your printed barcodes. No keyboard pop-up will interfere with display.</p>
                     </div>
 
                     <!-- OPTIONAL CAMERA VIEW -->
@@ -261,7 +256,7 @@
                             </span>
                         </div>
 
-                        <!-- CART INVENTORY TABLE (EDIT COLUMN REMOVED, NAME ONLY DISPLAY) -->
+                        <!-- CART INVENTORY TABLE -->
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
@@ -377,7 +372,7 @@
             <h2 class="font-heading text-2xl font-black text-slate-900 mb-1 flex items-center justify-center gap-2">
                 <i class="fa-solid fa-qrcode text-brandRed"></i> STEP 3: SCAN & PAY
             </h2>
-            <p class="text-xs font-bold text-slate-600 mb-5">Scan dynamic UPI QR code with any UPI app</p>
+            <p class="text-xs font-bold text-slate-600 mb-5">Scan UPI QR code with any UPI app</p>
 
             <div class="bg-brandYellow border-3 border-slate-900 rounded-2xl p-4 mb-5 flex justify-between items-center px-6 shadow-[3px_3px_0px_#0F172A]">
                 <span class="font-black text-slate-900 text-xs uppercase tracking-wider">Total Payable:</span>
@@ -386,7 +381,9 @@
 
             <div class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-5 mb-5 flex flex-col items-center justify-center shadow-[4px_4px_0px_#0F172A]">
                 <div class="bg-white p-3 rounded-2xl border-3 border-slate-900 max-w-[220px] shadow-[4px_4px_0px_#0F172A]">
-                    <div id="dynamicUpiQrCode" class="w-full aspect-square flex items-center justify-center bg-white"></div>
+                    <div id="dynamicUpiQrCode" class="w-full aspect-square flex items-center justify-center bg-white overflow-hidden rounded-xl">
+                        <img src="PHOTO-2026-12-02-23-55-08.jpg" onerror="this.src='image_afef10.jpg'" alt="Soham Sawant UPI QR Code" class="w-full h-full object-cover rounded-xl" />
+                    </div>
                 </div>
                 <div class="mt-3 font-heading font-black text-slate-900 text-base">Soham Sawant</div>
                 <div class="text-xs font-mono font-bold text-slate-700 bg-white px-3 py-1 rounded-xl border-2 border-slate-900 mt-1.5 shadow-[2px_2px_0px_#0F172A]">
@@ -509,7 +506,7 @@
         </div>
     </div>
 
-    <!-- PAGE 6: STORE MAP (FIXED ARCHITECTURE & WAYFINDING) -->
+    <!-- PAGE 6: STORE MAP -->
     <div id="pageMap" class="page-view hidden flex-1 w-full max-w-6xl mx-auto">
         <div class="pop-card bg-white p-5 sm:p-6">
             <div class="flex justify-between items-center mb-4 pb-3 border-b-3 border-slate-900">
@@ -697,7 +694,7 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC WITH FULL 137 DATASET ITEMS -->
+    <!-- JAVASCRIPT LOGIC -->
     <script>
         const productDatabase = {
             "38678169106": { id: "38678169106", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-01", expiryStatus: "FRESH", category: "Electronic" },
@@ -850,9 +847,10 @@
         let itemToDeleteId = null;
         let pendingNearExpiryProduct = null;
 
-        // HARDWARE BARCODE READER LISTENER (Global Keyboard Events)
+        // CONTINUOUS BACKGROUND HARDWARE BARCODE LISTENER (Global Keystrokes)
         window.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT' && e.target.id !== 'manualCodeInput') return;
+            // Ignore keypresses inside form inputs in admin/modals
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
             
             if (e.key === 'Enter') {
                 if (barcodeBuffer.trim().length > 0) {
@@ -1017,14 +1015,6 @@
             pendingNearExpiryProduct = null;
         }
 
-        function handleManualScan() {
-            const input = document.getElementById('manualCodeInput');
-            if (input && input.value.trim()) {
-                scanProduct(input.value.trim());
-                input.value = '';
-            }
-        }
-
         function updateCartDisplay() {
             const tbody = document.getElementById('cartTableBody');
             if (!tbody) return;
@@ -1158,19 +1148,7 @@
         function proceedToPaymentPage() {
             const totalPrice = cart.reduce((sum, i) => sum + i.price, 0);
             document.getElementById('paymentPageAmount').textContent = '₹' + totalPrice.toFixed(2);
-            generateDynamicUpiQr(totalPrice);
             switchPage('payment');
-        }
-
-        function generateDynamicUpiQr(amount) {
-            const qrContainer = document.getElementById('dynamicUpiQrCode');
-            qrContainer.innerHTML = '';
-            try {
-                var qr = qrcode(4, 'M');
-                qr.addData(`upi://pay?pa=9819989801@fam&pn=Soham&am=${amount.toFixed(2)}&cu=INR`);
-                qr.make();
-                qrContainer.innerHTML = qr.createSvgTag({ scalable: true });
-            } catch (e) {}
         }
 
         function confirmPaymentSuccess() { switchPage('receipt'); }
@@ -1280,6 +1258,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderDummyDatabaseGrid();
+            // Cart starts completely empty now
         });
     </script>
 </body>
