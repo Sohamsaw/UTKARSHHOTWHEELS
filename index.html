@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Shopping Cart - Enterprise OS</title>
+    <title>Smart Shopping Cart - Professional Enterprise Edition</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts & Font Awesome Icons -->
@@ -61,7 +61,7 @@
             border-radius: 1.25rem;
             width: 100% !important;
             height: 100% !important;
-            min-height: 280px;
+            min-height: 300px;
         }
 
         #interactiveReader {
@@ -135,12 +135,12 @@
                     SMART CART <span class="text-xs font-bold text-white bg-brandBlue px-3 py-1 rounded-full border-2 border-slate-900 font-mono">ENTERPRISE OS</span>
                 </h1>
                 <p class="text-xs font-bold text-slate-600 flex items-center gap-2 mt-0.5">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse border border-slate-900"></span> Physical Hardware Scanner Listener Active
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse border border-slate-900"></span> Hardware Barcode Reader Active
                 </p>
             </div>
         </div>
 
-        <!-- Step Indicator Pills -->
+        <!-- Navigation Buttons -->
         <div class="flex flex-wrap items-center gap-2 bg-amber-100 border-3 border-slate-900 rounded-2xl p-1.5 font-heading text-xs shadow-[3px_3px_0px_#0F172A]">
             <button id="stepNav1" onclick="switchPage('cart')" class="bg-brandRed text-white font-black px-3.5 py-2 rounded-xl border-2 border-slate-900 transition-all">
                 1. Scan
@@ -163,33 +163,32 @@
         </div>
     </header>
 
-    <!-- PAGE 1: CART & SCANNER -->
+    <!-- PAGE 1: CART & SCANNER INTERFACE -->
     <div id="pageCart" class="page-view flex-1">
         <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
-            <!-- LEFT PANEL: HARDWARE BARCODE READER & BACKUP CAMERA OPTION -->
+            <!-- LEFT PANEL: HARDWARE SCANNER & OPTIONAL CAMERA BACKUP -->
             <section class="lg:col-span-5 flex flex-col gap-5">
                 <div class="pop-card bg-white p-5 sm:p-6">
-                    
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="font-heading text-lg font-black text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-barcode text-brandRed"></i> Barcode Scanner Interface
+                            <i class="fa-solid fa-barcode text-brandRed"></i> Barcode Reader Interface
                         </h2>
                         <button onclick="toggleCameraBackupView()" id="cameraToggleBtn" class="pop-btn bg-slate-900 text-brandYellow text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                            <i class="fa-solid fa-camera"></i> Camera Mode
+                            <i class="fa-solid fa-camera"></i> Backup Camera
                         </button>
                     </div>
 
-                    <!-- HARDWARE READER ACTIVE BOX (PRIMARY) -->
+                    <!-- PRIMARY HARDWARE BARCODE GUN LISTENER DISPLAY -->
                     <div id="hardwareReaderBox" class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-6 text-center shadow-[4px_4px_0px_#0F172A]">
                         <div class="w-16 h-16 bg-brandYellow border-3 border-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl text-slate-900 shadow-[3px_3px_0px_#0F172A] animate-pulse">
                             <i class="fa-solid fa-barcode"></i>
                         </div>
                         <h3 class="font-heading font-black text-lg text-slate-900 mb-1">Hardware Reader Ready</h3>
-                        <p class="text-xs font-bold text-slate-600 mb-4">Scan any barcode label directly with your barcode reader gun.</p>
+                        <p class="text-xs font-bold text-slate-600 mb-4">Point your barcode scanner at printed tags to instantly add items to the cart.</p>
                         
                         <div class="flex gap-2">
-                            <input type="text" id="manualCodeInput" placeholder="Scan or enter Barcode ID (e.g. 38678169106)" 
+                            <input type="text" id="manualCodeInput" placeholder="Scan or enter Product ID (e.g. 38678169106)..." 
                                    class="w-full px-4 py-3 bg-white text-slate-900 font-mono font-black border-3 border-slate-900 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brandRed">
                             <button onclick="handleManualScan()" class="pop-btn bg-brandBlue text-white px-5 py-3 rounded-xl font-heading font-black text-xs">
                                 SCAN
@@ -197,23 +196,23 @@
                         </div>
                     </div>
 
-                    <!-- CAMERA SCANNER VIEW (BACKUP SCANNER MODE) -->
+                    <!-- OPTIONAL CAMERA VIEW -->
                     <div id="cameraScannerBox" class="hidden relative bg-slate-950 rounded-2xl border-3 border-slate-900 min-h-[300px] flex flex-col items-center justify-center p-1 text-center overflow-hidden">
                         <div id="laserScannerLine" class="scan-laser-line"></div>
                         <div id="interactiveReader" class="w-full h-full min-h-[300px]"></div>
 
                         <div id="scanLogoOverlay" class="absolute inset-0 z-30 bg-slate-900/95 backdrop-blur-md flex flex-col items-center justify-center p-4 transition-all">
-                            <div class="w-16 h-16 rounded-2xl bg-brandYellow border-3 border-slate-900 shadow-[4px_4px_0px_#FFFFFF] flex items-center justify-center text-2xl text-slate-900 mb-3 animate-bounce">
+                            <div class="w-14 h-14 rounded-2xl bg-brandYellow border-3 border-slate-900 shadow-[4px_4px_0px_#FFFFFF] flex items-center justify-center text-2xl text-slate-900 mb-3 animate-bounce">
                                 <i class="fa-solid fa-camera"></i>
                             </div>
-                            <h3 class="font-heading font-black text-white text-base mb-1">Backup Camera Scanner</h3>
+                            <h3 class="font-heading font-black text-white text-sm mb-2">Optical Backup Camera</h3>
                             <button id="scanLogoBtn" onclick="initCameraScanner()" class="pop-btn bg-brandRed text-white font-heading font-black px-5 py-2.5 rounded-2xl text-xs flex items-center gap-2">
-                                START CAMERA SCAN
+                                START CAMERA
                             </button>
                         </div>
                     </div>
 
-                    <!-- Last Scanned Product Banner -->
+                    <!-- LAST SCANNED ITEM BANNER -->
                     <div id="lastScannedBox" class="mt-4 bg-emerald-100 border-3 border-slate-900 rounded-2xl p-4 flex items-center justify-between hidden shadow-[3px_3px_0px_#0F172A]">
                         <div class="flex items-center gap-3">
                             <span id="lastScanEmoji" class="text-3xl">📱</span>
@@ -229,20 +228,20 @@
                     </div>
                 </div>
 
-                <!-- DUMMY CATALOG & QUICK TEST CODES PANEL -->
+                <!-- QUICK SCAN CATALOG GRID -->
                 <div class="pop-card bg-white p-5">
                     <button onclick="toggleDatabasePanel()" class="w-full flex justify-between items-center font-heading font-black text-slate-900 text-sm">
                         <span class="flex items-center gap-2">
-                            <i class="fa-solid fa-database text-brandBlue"></i> Complete Catalog (137 Loaded Products)
+                            <i class="fa-solid fa-database text-brandBlue"></i> Database Catalog (137 Items Feed)
                         </span>
                         <span id="dbChevron" class="bg-amber-100 border-2 border-slate-900 rounded-lg p-1 text-xs">
                             <i class="fa-solid fa-chevron-down"></i>
                         </span>
                     </button>
 
-                    <div id="databasePanelContent" class="mt-4 hidden space-y-2 max-h-72 overflow-y-auto pr-1">
+                    <div id="databasePanelContent" class="mt-4 hidden space-y-2 max-h-80 overflow-y-auto pr-1">
                         <p class="text-[11px] font-bold text-slate-600 mb-2">
-                            Click any item below to test instant barcode scan:
+                            Click any item below to test instant scan simulation:
                         </p>
                         <div id="dummyItemsGrid" class="grid grid-cols-1 gap-2"></div>
                     </div>
@@ -262,7 +261,7 @@
                             </span>
                         </div>
 
-                        <!-- Products Table -->
+                        <!-- CART INVENTORY TABLE (EDIT COLUMN REMOVED, NAME ONLY DISPLAY) -->
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
@@ -280,7 +279,7 @@
                                             <div class="w-16 h-16 rounded-2xl bg-amber-100 border-3 border-slate-900 mx-auto mb-3 flex items-center justify-center text-2xl text-slate-900 shadow-[3px_3px_0px_#0F172A]">
                                                 <i class="fa-solid fa-cart-arrow-down"></i>
                                             </div>
-                                            Your shopping cart is empty. Scan items with your barcode reader.
+                                            Your cart is empty. Scan product barcodes using your hardware reader.
                                         </td>
                                     </tr>
                                 </tbody>
@@ -288,7 +287,7 @@
                         </div>
                     </div>
 
-                    <!-- Bottom Summary Banner -->
+                    <!-- SUMMARY BANNER -->
                     <div class="mt-6 pt-4 border-t-3 border-slate-900">
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-amber-50 p-4 border-3 border-slate-900 rounded-2xl shadow-[3px_3px_0px_#0F172A]">
                             <div class="font-heading font-black text-sm text-slate-900">
@@ -308,7 +307,7 @@
                             </div>
                         </div>
 
-                        <!-- Action Navigation Buttons -->
+                        <!-- NAVIGATION BUTTONS -->
                         <div class="mt-4 flex gap-3">
                             <button onclick="openClearModal()" class="pop-btn bg-slate-200 hover:bg-slate-300 text-slate-900 font-heading font-black py-3.5 px-5 rounded-2xl text-xs flex items-center gap-2">
                                 <i class="fa-solid fa-trash-can"></i> Clear Cart
@@ -323,9 +322,9 @@
         </main>
     </div>
 
-    <!-- PAGE 2: LOAD CELL WEIGHT VERIFICATION -->
+    <!-- PAGE 2: LOAD CELL WEIGHT CHECK -->
     <div id="pageWeight" class="page-view hidden flex-1 max-w-4xl mx-auto w-full">
-        <div class="pop-card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[500px]">
+        <div class="pop-card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[480px]">
             <div>
                 <div class="flex justify-between items-center border-b-3 border-slate-900 pb-4 mb-6">
                     <h2 class="font-heading text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-3">
@@ -333,10 +332,6 @@
                     </h2>
                     <span class="bg-brandYellow border-3 border-slate-900 text-slate-900 text-xs font-black px-3 py-1 rounded-xl shadow-[2px_2px_0px_#0F172A]">HX711 SENSOR</span>
                 </div>
-
-                <p class="text-xs sm:text-sm font-bold text-slate-700 mb-6">
-                    The Smart Cart validates physical scale weight against scanned catalog item weights to ensure zero discrepancy.
-                </p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                     <div class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-5 text-center shadow-[3px_3px_0px_#0F172A]">
@@ -357,7 +352,7 @@
                 <div class="bg-slate-100 border-3 border-slate-900 rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3 mb-6 shadow-[3px_3px_0px_#0F172A]">
                     <div>
                         <h4 class="font-heading font-black text-sm text-slate-900">Discrepancy Simulation Switch</h4>
-                        <p class="text-xs font-bold text-slate-600">Toggle this to test weight mismatch error handling</p>
+                        <p class="text-xs font-bold text-slate-600">Toggle to simulate physical scale mismatch error</p>
                     </div>
                     <button id="toggleWeightMismatchBtn" onclick="toggleWeightMismatch()" class="pop-btn bg-white text-slate-900 border-3 border-slate-900 px-4 py-2 rounded-xl text-xs font-black">
                         Status: Perfect Match
@@ -382,10 +377,10 @@
             <h2 class="font-heading text-2xl font-black text-slate-900 mb-1 flex items-center justify-center gap-2">
                 <i class="fa-solid fa-qrcode text-brandRed"></i> STEP 3: SCAN & PAY
             </h2>
-            <p class="text-xs font-bold text-slate-600 mb-5">Scan dynamic UPI QR code with any payment app</p>
+            <p class="text-xs font-bold text-slate-600 mb-5">Scan dynamic UPI QR code with any UPI app</p>
 
             <div class="bg-brandYellow border-3 border-slate-900 rounded-2xl p-4 mb-5 flex justify-between items-center px-6 shadow-[3px_3px_0px_#0F172A]">
-                <span class="font-black text-slate-900 text-xs uppercase tracking-wider">Total Payable Amount:</span>
+                <span class="font-black text-slate-900 text-xs uppercase tracking-wider">Total Payable:</span>
                 <span id="paymentPageAmount" class="font-heading font-black text-3xl text-brandRed">₹0.00</span>
             </div>
 
@@ -409,7 +404,7 @@
         </div>
     </div>
 
-    <!-- PAGE 4: DIGITAL RECEIPT SCREEN -->
+    <!-- PAGE 4: DIGITAL RECEIPT -->
     <div id="pageReceipt" class="page-view hidden flex-1 max-w-md mx-auto w-full">
         <div class="pop-card bg-white p-6 shadow-[8px_8px_0px_#0F172A]">
             <div class="text-center mb-5">
@@ -425,7 +420,6 @@
                     <div class="font-heading font-black text-base text-slate-900">SMART SHOPPING CART</div>
                     <div class="text-xs font-bold text-slate-700 mt-1">Receipt #: <span id="receiptNumber" class="text-slate-900 font-black">SC-88392</span></div>
                     <div class="text-xs font-bold text-slate-700">Date: <span id="receiptDate" class="text-slate-900">2026-12-02</span></div>
-                    <div class="text-xs font-bold text-slate-700">Payee: <span class="text-slate-900 font-bold">Soham Sawant</span></div>
                 </div>
 
                 <div id="receiptItemsList" class="space-y-1.5 mb-3 font-bold"></div>
@@ -444,20 +438,11 @@
                         <span id="receiptTotalPrice">₹0.00</span>
                     </div>
                 </div>
-
-                <div class="mt-4 pt-3 border-t-2 border-slate-900 text-center flex flex-col items-center">
-                    <i class="fa-solid fa-qrcode text-5xl text-slate-900 mb-1"></i>
-                    <span class="text-[10px] font-black text-slate-600">SCAN AT EXIT TURNSTILE GATE</span>
-                </div>
             </div>
 
             <div class="flex gap-3">
-                <button onclick="window.print()" class="pop-btn flex-1 bg-slate-200 hover:bg-slate-300 text-slate-900 font-heading font-black py-3 rounded-2xl text-xs">
-                    <i class="fa-solid fa-print mr-1"></i> Print
-                </button>
-                <button onclick="resetWholeSystem()" class="pop-btn flex-1 bg-brandBlue hover:bg-blue-700 text-white font-heading font-black py-3 rounded-2xl text-xs shadow-[3px_3px_0px_#0F172A]">
-                    New Cart <i class="fa-solid fa-arrow-right ml-1"></i>
-                </button>
+                <button onclick="window.print()" class="pop-btn flex-1 bg-slate-200 text-slate-900 font-heading font-black py-3 rounded-2xl text-xs">Print</button>
+                <button onclick="resetWholeSystem()" class="pop-btn flex-1 bg-brandBlue text-white font-heading font-black py-3 rounded-2xl text-xs">New Cart</button>
             </div>
         </div>
     </div>
@@ -467,66 +452,34 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <section class="lg:col-span-5">
                 <div class="pop-card bg-white p-5 sm:p-6">
-                    <div class="flex justify-between items-center mb-4 pb-3 border-b-3 border-slate-900">
-                        <h2 class="font-heading text-lg font-black text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-barcode text-brandRed"></i> Add Product Record
-                        </h2>
-                        <span class="bg-brandYellow border-2 border-slate-900 text-slate-900 text-[10px] font-black px-2.5 py-1 rounded-lg">
-                            STORE MANAGER
-                        </span>
-                    </div>
-
-                    <form id="addNewProductForm" onsubmit="handleAddNewProduct(event)" class="space-y-3.5 text-xs font-bold text-slate-800">
+                    <h2 class="font-heading text-lg font-black text-slate-900 mb-4 pb-3 border-b-3 border-slate-900">
+                        <i class="fa-solid fa-plus text-brandRed"></i> Add Custom Product
+                    </h2>
+                    <form id="addNewProductForm" onsubmit="handleAddNewProduct(event)" class="space-y-3.5 text-xs font-bold">
                         <div>
-                            <label class="block text-slate-900 font-black mb-1">Product ID (Barcode)*</label>
-                            <input type="text" id="adminBarcode" required placeholder="Barcode ID e.g. 38678169106" 
-                                   class="w-full px-3.5 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono focus:outline-none">
+                            <label class="block mb-1">Product ID (Barcode)*</label>
+                            <input type="text" id="adminBarcode" required placeholder="e.g. 38678170500" class="w-full p-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono">
                         </div>
-
-                        <div class="grid grid-cols-3 gap-3">
-                            <div class="col-span-2">
-                                <label class="block text-slate-900 font-black mb-1">Product Name*</label>
-                                <input type="text" id="adminName" required placeholder="e.g. Mobile Phone, Pen, Coke" 
-                                       class="w-full px-3.5 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-slate-900 font-black mb-1">Emoji Icon</label>
-                                <input type="text" id="adminEmoji" maxlength="2" placeholder="📱" 
-                                       class="w-full px-3 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl text-center text-lg focus:outline-none">
-                            </div>
+                        <div>
+                            <label class="block mb-1">Product Name*</label>
+                            <input type="text" id="adminName" required placeholder="e.g. Notebook" class="w-full p-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl">
                         </div>
-
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-slate-900 font-black mb-1">Weight (grams)*</label>
-                                <input type="number" id="adminWeight" required min="1" placeholder="e.g. 200" 
-                                       class="w-full px-3.5 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono focus:outline-none">
+                                <label class="block mb-1">Weight (g)*</label>
+                                <input type="number" id="adminWeight" required placeholder="200" class="w-full p-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono">
                             </div>
                             <div>
-                                <label class="block text-slate-900 font-black mb-1">MRP Price (₹)*</label>
-                                <input type="number" step="0.01" id="adminPrice" required min="0" placeholder="e.g. 90000.00" 
-                                       class="w-full px-3.5 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono focus:outline-none">
+                                <label class="block mb-1">Price (₹)*</label>
+                                <input type="number" step="0.01" id="adminPrice" required placeholder="50" class="w-full p-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono">
                             </div>
                         </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-slate-900 font-black mb-1">Expiry Date*</label>
-                                <input type="date" id="adminExpiryDate" required 
-                                       class="w-full px-3.5 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-slate-900 font-black mb-1">Category</label>
-                                <select id="adminCategory" class="w-full px-3.5 py-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl focus:outline-none">
-                                    <option value="Electronic">Electronic</option>
-                                    <option value="Food">Food</option>
-                                    <option value="Study material">Study material</option>
-                                </select>
-                            </div>
+                        <div>
+                            <label class="block mb-1">Expiry Date*</label>
+                            <input type="date" id="adminExpiryDate" required class="w-full p-2.5 bg-amber-50 border-3 border-slate-900 rounded-xl font-mono">
                         </div>
-
-                        <button type="submit" class="pop-btn w-full bg-brandRed hover:bg-red-600 text-white font-heading font-black py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0px_#0F172A]">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> SAVE TO DATABASE
+                        <button type="submit" class="pop-btn w-full bg-brandRed text-white font-heading font-black py-3 rounded-2xl text-sm">
+                            SAVE PRODUCT
                         </button>
                     </form>
                 </div>
@@ -534,24 +487,18 @@
 
             <section class="lg:col-span-7">
                 <div class="pop-card bg-white p-5 sm:p-6">
-                    <div class="flex justify-between items-center mb-4 pb-3 border-b-3 border-slate-900">
-                        <h2 class="font-heading text-lg font-black text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-boxes-stacked text-brandBlue"></i> Loaded Product Database
-                        </h2>
-                        <span id="adminCatalogCount" class="bg-brandYellow border-3 border-slate-900 text-slate-900 text-xs font-black px-3 py-1 rounded-xl shadow-[2px_2px_0px_#0F172A]">
-                            137 PRODUCTS
-                        </span>
-                    </div>
-
+                    <h2 class="font-heading text-lg font-black text-slate-900 mb-4 pb-3 border-b-3 border-slate-900">
+                        <i class="fa-solid fa-boxes-stacked text-brandBlue"></i> Loaded Product Database Catalog
+                    </h2>
                     <div class="overflow-x-auto max-h-[500px]">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-slate-100 text-slate-900 border-3 border-slate-900 text-xs font-black uppercase tracking-wider sticky top-0 bg-slate-100">
+                                <tr class="bg-slate-100 border-3 border-slate-900 text-xs font-black uppercase sticky top-0">
                                     <th class="p-3">PRODUCT</th>
                                     <th class="p-3 text-center">EXPIRY</th>
                                     <th class="p-3 text-right">WEIGHT</th>
                                     <th class="p-3 text-right">PRICE</th>
-                                    <th class="p-3 text-center">MANAGE</th>
+                                    <th class="p-3 text-center">ACTION</th>
                                 </tr>
                             </thead>
                             <tbody id="adminCatalogTableBody" class="divide-y-2 divide-slate-200"></tbody>
@@ -562,95 +509,77 @@
         </div>
     </div>
 
-    <!-- PAGE 6: STORE MAP & WAYFINDING -->
+    <!-- PAGE 6: STORE MAP (FIXED ARCHITECTURE & WAYFINDING) -->
     <div id="pageMap" class="page-view hidden flex-1 w-full max-w-6xl mx-auto">
         <div class="pop-card bg-white p-5 sm:p-6">
-            <div class="flex flex-wrap justify-between items-center mb-4 pb-3 border-b-3 border-slate-900 gap-4">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b-3 border-slate-900">
                 <div>
-                    <h2 class="font-heading text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
-                        <i class="fa-solid fa-map-location-dot text-brandRed"></i> STORE MAP & PRODUCT WAYFINDING
+                    <h2 class="font-heading text-xl font-black text-slate-900">
+                        <i class="fa-solid fa-map-location-dot text-brandRed"></i> STORE MAP & AISLE NAVIGATOR
                     </h2>
-                    <p class="text-xs font-bold text-slate-600 mt-0.5">Interactive aisle location maps dynamically synchronized with store catalog categories.</p>
-                </div>
-                <span class="bg-emerald-500 text-white border-2 border-slate-900 text-xs font-black px-3 py-1 rounded-xl shadow-[2px_2px_0px_#0F172A] flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> WAYFINDING ACTIVE
-                </span>
-            </div>
-
-            <div class="space-y-3 mb-4">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                    <input type="text" id="mapSearchInput" oninput="handleMapSearch(this.value)" 
-                           placeholder="Search store map (e.g. Mobile Phone, Coke, Pepsi, Pen, Calculator)..." 
-                           class="w-full pl-10 pr-4 py-2.5 bg-white text-slate-900 font-bold border-3 border-slate-900 rounded-xl text-xs focus:outline-none shadow-[2px_2px_0px_#0F172A]">
-                </div>
-
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="highlightMapCategory('all')" id="catBtn-all" class="map-cat-btn pop-btn bg-slate-900 text-brandYellow font-heading font-black px-3 py-1.5 rounded-xl text-xs">All</button>
-                    <button onclick="highlightMapCategory('Electronic')" id="catBtn-Electronic" class="map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold hover:bg-amber-50 px-3 py-1.5 rounded-xl text-xs">Electronic</button>
-                    <button onclick="highlightMapCategory('Food')" id="catBtn-Food" class="map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold hover:bg-amber-50 px-3 py-1.5 rounded-xl text-xs">Food & Drinks</button>
-                    <button onclick="highlightMapCategory('Study material')" id="catBtn-Study material" class="map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold hover:bg-amber-50 px-3 py-1.5 rounded-xl text-xs">Study Material</button>
+                    <p class="text-xs font-bold text-slate-600 mt-0.5">Real-time product location map according to dataset categories.</p>
                 </div>
             </div>
 
+            <!-- MAP CATEGORY FILTER CHIPS -->
+            <div class="flex flex-wrap gap-2 mb-4">
+                <button onclick="highlightMapCategory('all')" id="catBtn-all" class="map-cat-btn pop-btn bg-slate-900 text-brandYellow font-heading font-black px-3.5 py-1.5 rounded-xl text-xs">All Products</button>
+                <button onclick="highlightMapCategory('Electronic')" id="catBtn-Electronic" class="map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold px-3.5 py-1.5 rounded-xl text-xs">Electronics</button>
+                <button onclick="highlightMapCategory('Food')" id="catBtn-Food" class="map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold px-3.5 py-1.5 rounded-xl text-xs">Food & Drinks</button>
+                <button onclick="highlightMapCategory('Study material')" id="catBtn-Study" class="map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold px-3.5 py-1.5 rounded-xl text-xs">Study Material</button>
+            </div>
+
+            <!-- BREADCRUMB CARD -->
             <div id="productLocationCard" class="bg-amber-50 border-3 border-slate-900 rounded-xl p-3 mb-4 shadow-[3px_3px_0px_#0F172A]">
                 <div class="font-heading font-black text-sm text-slate-900 flex items-center justify-between">
                     <span id="mapSelectedProductName" class="flex items-center gap-2">
-                        <i class="fa-solid fa-location-crosshairs text-brandRed"></i> Mobile Phone Section
+                        <i class="fa-solid fa-location-crosshairs text-brandRed"></i> Mobile Phone
                     </span>
                     <span id="mapSelectedAisleBadge" class="bg-brandBlue text-white font-mono text-[10px] px-2.5 py-0.5 rounded-lg border border-slate-900">
-                        Row 1 (Aisle A)
+                        Row 1 (Aisle 1)
                     </span>
                 </div>
                 <div id="mapSelectedProductPath" class="text-xs font-bold text-slate-600 mt-1">
-                    Store Entrance › Main Electronics Hub › Row 1 (Aisle A)
+                    Electronic › Row 1 (Aisle 1)
                 </div>
             </div>
 
-            <!-- ARCHITECTURAL MAP GRID VIEW -->
+            <!-- STORE ARCHITECTURE MAP -->
             <div class="relative bg-slate-950 border-3 border-slate-900 rounded-2xl p-4 shadow-[6px_6px_0px_#0F172A] overflow-hidden min-h-[420px]">
                 <div class="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#64748b_1px,transparent_1px),linear-gradient(to_bottom,#64748b_1px,transparent_1px)] bg-[size:28px_28px]"></div>
 
                 <svg id="wayfindingSvg" class="absolute inset-0 w-full h-full z-20 pointer-events-none">
-                    <path id="wayfindingPath" d="M 80 370 L 220 370 L 220 140 L 320 140" 
+                    <path id="wayfindingPath" d="M 100 370 L 220 370 L 220 160 L 280 160" 
                           fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="8 6" 
                           class="animate-[pulse_1.5s_infinite]" />
-                    <circle cx="80" cy="370" r="10" fill="#FBBF24" stroke="#0F172A" stroke-width="3" />
-                    <circle cx="80" cy="370" r="4" fill="#0F172A" />
+                    <circle cx="100" cy="370" r="8" fill="#FBBF24" stroke="#0F172A" stroke-width="3" />
                 </svg>
 
-                <div class="relative z-10 grid grid-cols-12 gap-3 h-full min-h-[350px]">
-                    <!-- LEFT RACK: ELECTRONICS -->
+                <div class="relative z-10 grid grid-cols-12 gap-3 h-full min-h-[360px]">
+                    <!-- AISLE 1: ELECTRONICS -->
                     <div class="col-span-4 flex flex-col justify-between gap-3">
-                        <div id="rack-electronics" onclick="selectMapItem('Mobile Phone', 'Electronic › Row 1 (Aisle A)', 'rack-electronics')" 
-                             class="store-rack cursor-pointer bg-brandBlue ring-4 ring-brandYellow border-2 border-slate-900 rounded-xl p-3 text-white shadow-lg transition-all">
-                            <span class="text-xs font-black block">Row 1: Electronics Hub</span>
-                            <span class="text-[10px] text-amber-200 font-bold">Mobile Phone (IDs: 38678169106...)</span>
-                        </div>
-                        <div id="rack-entrances" class="bg-slate-900 border-2 border-slate-700 rounded-xl p-2.5 text-center text-slate-300">
-                            <span class="text-xs font-black block text-amber-400">Cart Entrance Gate</span>
+                        <div id="rack-electronics" onclick="selectMapItem('Mobile Phone', 'Electronic › Row 1 (Aisle 1)', 'rack-electronics')" 
+                             class="store-rack cursor-pointer bg-brandBlue ring-4 ring-brandYellow border-2 border-slate-900 rounded-xl p-3 text-white">
+                            <span class="text-xs font-black block">Row 1: Electronics ★</span>
+                            <span class="text-[10px] font-bold text-amber-200">Mobile Phone Devices</span>
                         </div>
                     </div>
 
-                    <!-- CENTER RACKS: FOOD & BEVERAGES -->
+                    <!-- AISLE 2: FOOD & BEVERAGES -->
                     <div class="col-span-4 flex flex-col justify-between gap-3">
-                        <div id="rack-food" onclick="selectMapItem('Coke & Pepsi', 'Food › Row 2 (Aisle B)', 'rack-food')" 
-                             class="store-rack cursor-pointer bg-red-600 border-2 border-slate-900 rounded-xl p-3 text-white transition-all">
-                            <span class="text-xs font-black block">Row 2: Beverages & Food</span>
-                            <span class="text-[10px] text-red-100 font-bold">Coke, Pepsi (200gm bottles)</span>
+                        <div id="rack-food" onclick="selectMapItem('Coke & Pepsi', 'Food › Row 2 (Aisle 2)', 'rack-food')" 
+                             class="store-rack cursor-pointer bg-amber-500 border-2 border-slate-900 rounded-xl p-3 text-slate-900 font-black">
+                            <span class="text-xs font-black block">Row 2: Food & Drinks</span>
+                            <span class="text-[10px] font-bold">Coke, Pepsi, Snacks</span>
                         </div>
                     </div>
 
-                    <!-- RIGHT RACKS: STUDY MATERIAL & CHECKOUT -->
+                    <!-- AISLE 3: STUDY MATERIAL -->
                     <div class="col-span-4 flex flex-col justify-between gap-3">
-                        <div id="rack-study" onclick="selectMapItem('Pen & Calculator', 'Study material › Row 3 (Aisle C)', 'rack-study')" 
-                             class="store-rack cursor-pointer bg-emerald-600 border-2 border-slate-900 rounded-xl p-3 text-white transition-all">
+                        <div id="rack-study" onclick="selectMapItem('Calculator & Pen', 'Study material › Row 3 (Aisle 3)', 'rack-study')" 
+                             class="store-rack cursor-pointer bg-purple-600 border-2 border-slate-900 rounded-xl p-3 text-white">
                             <span class="text-xs font-black block">Row 3: Study Material</span>
-                            <span class="text-[10px] text-emerald-100 font-bold">Pens (5g), Calculators (90g)</span>
-                        </div>
-
-                        <div class="bg-slate-900/80 border-2 border-emerald-500 rounded-xl p-2 text-center text-emerald-300 font-black text-xs">
-                            Exit Turnstile Gates
+                            <span class="text-[10px] font-bold text-purple-200">Calculators, Pens, Stationery</span>
                         </div>
                     </div>
                 </div>
@@ -658,58 +587,57 @@
         </div>
     </div>
 
-    <!-- FLASH WARNING POPUP: EXPIRED PRODUCT -->
+    <!-- MODALS: EXPIRED, NEAR EXPIRY, INFO, DELETE, CLEAR -->
     <div id="expiredWarningModal" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="pop-card bg-white p-6 max-w-md w-full text-center shadow-[10px_10px_0px_#0F172A] border-4 border-brandRed">
-            <div class="w-16 h-16 bg-red-100 text-brandRed border-3 border-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl shadow-[3px_3px_0px_#0F172A] animate-bounce">
+        <div class="pop-card bg-white p-6 max-w-md w-full text-center border-4 border-brandRed">
+            <div class="w-16 h-16 bg-red-100 text-brandRed border-3 border-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl animate-bounce">
                 <i class="fa-solid fa-biohazard"></i>
             </div>
-            <span class="bg-brandRed text-white font-heading font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase tracking-widest">
+            <span class="bg-brandRed text-white font-heading font-black text-xs px-3 py-1 rounded-full uppercase tracking-widest">
                 CRITICAL WARNING
             </span>
             <h3 class="font-heading font-black text-2xl text-slate-900 mt-2 mb-1">EXPIRED PRODUCT DETECTED</h3>
-            <p class="text-xs font-bold text-slate-600 mb-4">This item has passed its safe expiry date and CANNOT be added to the cart.</p>
-            <div class="bg-red-50 border-3 border-slate-900 rounded-2xl p-4 mb-5 text-left text-xs font-bold space-y-1.5 shadow-[3px_3px_0px_#0F172A]">
-                <div class="flex justify-between border-b border-slate-300 pb-1">
+            <p class="text-xs font-bold text-slate-600 mb-4">This product has passed its safe expiry date and cannot be added.</p>
+            <div class="bg-red-50 border-3 border-slate-900 rounded-2xl p-4 mb-5 text-left text-xs font-bold space-y-1">
+                <div class="flex justify-between">
                     <span class="text-slate-600">Product Name:</span>
                     <span id="expModalName" class="text-slate-900 font-black">Item</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-300 pb-1">
+                <div class="flex justify-between">
                     <span class="text-slate-600">Expiry Date:</span>
                     <span id="expModalDate" class="text-brandRed font-mono font-black">2026-10-01</span>
                 </div>
             </div>
-            <button onclick="closeExpiredModal()" class="pop-btn w-full bg-brandRed text-white font-heading font-black py-3.5 rounded-2xl text-sm">
+            <button onclick="closeExpiredModal()" class="pop-btn w-full bg-brandRed text-white font-heading font-black py-3 rounded-2xl text-sm">
                 REJECT ITEM & CLOSE
             </button>
         </div>
     </div>
 
-    <!-- FLASH WARNING POPUP: NEAR EXPIRY PRODUCT -->
     <div id="nearExpiryWarningModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="pop-card bg-white p-6 max-w-md w-full text-center shadow-[10px_10px_0px_#0F172A] border-4 border-amber-400">
-            <div class="w-16 h-16 bg-amber-100 text-amber-600 border-3 border-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl shadow-[3px_3px_0px_#0F172A]">
+        <div class="pop-card bg-white p-6 max-w-md w-full text-center border-4 border-amber-400">
+            <div class="w-16 h-16 bg-amber-100 text-amber-600 border-3 border-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl">
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
-            <span class="bg-brandYellow text-slate-900 font-heading font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase tracking-widest">
+            <span class="bg-brandYellow text-slate-900 font-heading font-black text-xs px-3 py-1 rounded-full uppercase tracking-widest">
                 NEAR EXPIRY ALERT (20% DISCOUNT APPLIED)
             </span>
             <h3 class="font-heading font-black text-2xl text-slate-900 mt-2 mb-1">NEAR EXPIRY WARNING</h3>
             <p class="text-xs font-bold text-slate-600 mb-4">This item expires soon. A special discount has been applied.</p>
-            <div class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-4 mb-5 text-left text-xs font-bold space-y-1.5 shadow-[3px_3px_0px_#0F172A]">
-                <div class="flex justify-between border-b border-slate-300 pb-1">
+            <div class="bg-amber-50 border-3 border-slate-900 rounded-2xl p-4 mb-5 text-left text-xs font-bold space-y-1">
+                <div class="flex justify-between">
                     <span class="text-slate-600">Product:</span>
                     <span id="nearExpModalName" class="text-slate-900 font-black">Item</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-300 pb-1">
+                <div class="flex justify-between">
                     <span class="text-slate-600">Expiry Date:</span>
                     <span id="nearExpModalDate" class="text-amber-700 font-mono font-black">2026-12-05</span>
                 </div>
                 <div class="flex justify-between">
                     <span class="text-slate-600">Original / Discounted:</span>
                     <span class="font-mono">
-                        <span id="nearExpModalOrigPrice" class="line-through text-slate-400">₹100.00</span>
-                        <strong id="nearExpModalDiscPrice" class="text-emerald-600 text-sm font-black ml-1">₹80.00</strong>
+                        <span id="nearExpModalOrigPrice" class="line-through text-slate-400">₹60.00</span>
+                        <strong id="nearExpModalDiscPrice" class="text-emerald-600 text-sm font-black ml-1">₹48.00</strong>
                     </span>
                 </div>
             </div>
@@ -720,37 +648,38 @@
         </div>
     </div>
 
-    <!-- PRODUCT INFO MODAL -->
     <div id="productInfoModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="pop-card bg-white p-6 max-w-lg w-full shadow-[8px_8px_0px_#0F172A] relative max-h-[90vh] overflow-y-auto">
+        <div class="pop-card bg-white p-6 max-w-sm w-full relative">
             <button onclick="closeProductInfoModal()" class="absolute top-4 right-4 pop-btn bg-slate-200 text-slate-900 w-8 h-8 rounded-xl font-black text-xs">✕</button>
-            <div class="flex items-center gap-4 mb-5 pb-4 border-b-3 border-slate-900">
-                <div id="infoModalEmoji" class="text-4xl bg-amber-100 p-3 rounded-2xl border-3 border-slate-900">📱</div>
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b-3 border-slate-900">
+                <div id="infoModalEmoji" class="text-3xl bg-amber-100 p-2.5 rounded-2xl border-3 border-slate-900">📱</div>
                 <div>
-                    <h3 id="infoModalName" class="font-heading font-black text-xl text-slate-900">Product Name</h3>
-                    <p id="infoModalCategory" class="text-xs font-bold text-brandBlue uppercase tracking-wider">Category</p>
-                    <div id="infoModalBadge" class="mt-1 inline-block"></div>
+                    <h3 id="infoModalName" class="font-heading font-black text-lg text-slate-900">Product</h3>
+                    <p id="infoModalCategory" class="text-xs font-bold text-brandBlue uppercase">Category</p>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 mb-5 text-xs font-bold">
-                <div class="bg-slate-50 border-2 border-slate-900 p-2.5 rounded-xl">
-                    <span class="text-slate-500 block text-[10px] uppercase">Weight</span>
-                    <span id="infoModalWeight" class="text-slate-900 font-mono text-sm font-black">200g</span>
+            <div class="space-y-2 text-xs font-bold mb-4">
+                <div class="flex justify-between bg-amber-50 p-2 rounded-lg border border-slate-900">
+                    <span>Weight:</span>
+                    <span id="infoModalWeight" class="font-mono font-black">200g</span>
                 </div>
-                <div class="bg-slate-50 border-2 border-slate-900 p-2.5 rounded-xl">
-                    <span class="text-slate-500 block text-[10px] uppercase">MRP Price</span>
-                    <span id="infoModalPrice" class="text-brandRed font-mono text-sm font-black">₹90000.00</span>
+                <div class="flex justify-between bg-amber-50 p-2 rounded-lg border border-slate-900">
+                    <span>Price:</span>
+                    <span id="infoModalPrice" class="font-mono font-black text-brandRed">₹90000.00</span>
+                </div>
+                <div class="flex justify-between bg-amber-50 p-2 rounded-lg border border-slate-900">
+                    <span>Expiry Date:</span>
+                    <span id="infoModalExpiry" class="font-mono font-black">2026-10-01</span>
                 </div>
             </div>
-            <button onclick="closeProductInfoModal()" class="pop-btn w-full bg-brandBlue text-white font-heading font-black py-3 rounded-2xl text-xs">Close</button>
+            <button onclick="closeProductInfoModal()" class="pop-btn w-full bg-brandBlue text-white font-heading font-black py-2.5 rounded-xl text-xs">Close Details</button>
         </div>
     </div>
 
-    <!-- DELETE CONFIRMATION MODAL -->
     <div id="deleteModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="pop-card bg-white p-6 max-w-sm w-full text-center shadow-[8px_8px_0px_#0F172A]">
+        <div class="pop-card bg-white p-6 max-w-sm w-full text-center">
             <h3 class="font-heading font-black text-xl text-slate-900 mb-1">Remove Item?</h3>
-            <p class="text-xs font-bold text-slate-600 mb-4">Are you sure you want to remove this product from your shopping cart?</p>
+            <p class="text-xs font-bold text-slate-600 mb-5">Remove this product from your cart inventory?</p>
             <div class="flex gap-3">
                 <button onclick="closeDeleteModal()" class="pop-btn flex-1 bg-slate-200 text-slate-900 font-heading font-black py-3 rounded-2xl text-xs">Cancel</button>
                 <button id="confirmDeleteBtn" class="pop-btn flex-1 bg-brandRed text-white font-heading font-black py-3 rounded-2xl text-xs">Remove</button>
@@ -758,9 +687,8 @@
         </div>
     </div>
 
-    <!-- CLEAR ALL MODAL -->
     <div id="clearModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="pop-card bg-white p-6 max-w-sm w-full text-center shadow-[8px_8px_0px_#0F172A]">
+        <div class="pop-card bg-white p-6 max-w-sm w-full text-center">
             <h3 class="font-heading font-black text-xl text-slate-900 mb-1">Clear Entire Cart?</h3>
             <div class="flex gap-3 mt-4">
                 <button onclick="closeClearModal()" class="pop-btn flex-1 bg-slate-200 text-slate-900 font-heading font-black py-3 rounded-2xl text-xs">Cancel</button>
@@ -769,171 +697,147 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT ENGINE & FULL 137 DATASET LOADING -->
+    <!-- JAVASCRIPT LOGIC WITH FULL 137 DATASET ITEMS -->
     <script>
-        // RAW PRODUCT RECORDS LOADED DIRECTLY FROM SHOPPING_CART_X_AI_TRAINING_DATA.TXT
-        const rawTrainingData = [
-            { id: "38678169106", name: "Mobile Phone", price: 90000, weight: 200, exp: "01/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169110", name: "Mobile Phone", price: 90000, weight: 200, exp: "02/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169121", name: "Mobile Phone", price: 90000, weight: 200, exp: "03/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169132", name: "Mobile Phone", price: 90000, weight: 200, exp: "04/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169143", name: "Mobile Phone", price: 90000, weight: 200, exp: "05/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169154", name: "Mobile Phone", price: 90000, weight: 200, exp: "06/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169165", name: "Mobile Phone", price: 90000, weight: 200, exp: "07/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169176", name: "Mobile Phone", price: 90000, weight: 200, exp: "08/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169180", name: "Mobile Phone", price: 90000, weight: 200, exp: "09/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169191", name: "Mobile Phone", price: 90000, weight: 200, exp: "10/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169202", name: "Mobile Phone", price: 90000, weight: 200, exp: "11/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169213", name: "Mobile Phone", price: 90000, weight: 200, exp: "12/10/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169224", name: "Coke", price: 10, weight: 200, exp: "13/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169235", name: "Coke", price: 10, weight: 200, exp: "14/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169246", name: "Coke", price: 10, weight: 200, exp: "15/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169250", name: "Coke", price: 10, weight: 200, exp: "16/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169261", name: "Coke", price: 10, weight: 200, exp: "17/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169272", name: "Coke", price: 10, weight: 200, exp: "18/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169283", name: "Coke", price: 10, weight: 200, exp: "19/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169294", name: "Coke", price: 10, weight: 200, exp: "20/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169305", name: "Coke", price: 10, weight: 200, exp: "21/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169316", name: "Coke", price: 10, weight: 200, exp: "22/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169320", name: "Coke", price: 10, weight: 200, exp: "23/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169331", name: "Pepsi", price: 10, weight: 200, exp: "24/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169342", name: "Pepsi", price: 10, weight: 200, exp: "25/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169353", name: "Pepsi", price: 10, weight: 200, exp: "26/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169364", name: "Pepsi", price: 10, weight: 200, exp: "27/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169375", name: "Pepsi", price: 10, weight: 200, exp: "28/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169386", name: "Pepsi", price: 10, weight: 200, exp: "29/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169390", name: "Pepsi", price: 10, weight: 200, exp: "30/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169401", name: "Pepsi", price: 10, weight: 200, exp: "31/10/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169412", name: "Pepsi", price: 10, weight: 200, exp: "01/11/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169423", name: "Pepsi", price: 10, weight: 200, exp: "02/11/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169434", name: "Pepsi", price: 10, weight: 200, exp: "03/11/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169445", name: "Pepsi", price: 10, weight: 200, exp: "04/11/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169456", name: "Pepsi", price: 10, weight: 200, exp: "05/11/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169460", name: "Pepsi", price: 10, weight: 200, exp: "06/11/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169471", name: "Calculator", price: 135, weight: 90, exp: "07/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169482", name: "Calculator", price: 135, weight: 90, exp: "08/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169493", name: "Calculator", price: 135, weight: 90, exp: "09/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169504", name: "Calculator", price: 135, weight: 90, exp: "10/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169515", name: "Calculator", price: 135, weight: 90, exp: "11/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169526", name: "Calculator", price: 135, weight: 90, exp: "12/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169530", name: "Calculator", price: 135, weight: 90, exp: "13/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169541", name: "Calculator", price: 135, weight: 90, exp: "14/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169552", name: "Calculator", price: 135, weight: 90, exp: "15/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169563", name: "Calculator", price: 135, weight: 90, exp: "16/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169574", name: "Calculator", price: 135, weight: 90, exp: "17/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169585", name: "Calculator", price: 135, weight: 90, exp: "18/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169596", name: "Calculator", price: 135, weight: 90, exp: "19/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169600", name: "Calculator", price: 135, weight: 90, exp: "20/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169611", name: "Calculator", price: 135, weight: 90, exp: "21/11/2026", cat: "Study material", emoji: "🧮" },
-            { id: "38678169622", name: "Pen", price: 60, weight: 5, exp: "22/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169633", name: "Pen", price: 60, weight: 5, exp: "23/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169644", name: "Pen", price: 60, weight: 5, exp: "24/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169655", name: "Pen", price: 60, weight: 5, exp: "25/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169666", name: "Pen", price: 60, weight: 5, exp: "26/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169670", name: "Pen", price: 60, weight: 5, exp: "27/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169681", name: "Pen", price: 60, weight: 5, exp: "28/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169692", name: "Pen", price: 60, weight: 5, exp: "29/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169703", name: "Pen", price: 60, weight: 5, exp: "30/11/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169714", name: "Pen", price: 60, weight: 5, exp: "01/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169725", name: "Pen", price: 60, weight: 5, exp: "02/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169736", name: "Pen", price: 60, weight: 5, exp: "03/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169740", name: "Pen", price: 60, weight: 5, exp: "04/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169751", name: "Pen", price: 60, weight: 5, exp: "05/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169762", name: "Pen", price: 60, weight: 5, exp: "06/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169773", name: "Pen", price: 60, weight: 5, exp: "07/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169784", name: "Pen", price: 60, weight: 5, exp: "08/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169795", name: "Pen", price: 60, weight: 5, exp: "09/12/2026", cat: "Study material", emoji: "✏️" },
-            { id: "38678169806", name: "Mobile Phone", price: 90000, weight: 200, exp: "10/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169810", name: "Mobile Phone", price: 90000, weight: 200, exp: "11/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169821", name: "Mobile Phone", price: 90000, weight: 200, exp: "12/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169832", name: "Mobile Phone", price: 90000, weight: 200, exp: "13/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169843", name: "Mobile Phone", price: 90000, weight: 200, exp: "14/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169854", name: "Mobile Phone", price: 90000, weight: 200, exp: "15/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169865", name: "Mobile Phone", price: 90000, weight: 200, exp: "16/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169876", name: "Mobile Phone", price: 90000, weight: 200, exp: "17/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169880", name: "Mobile Phone", price: 90000, weight: 200, exp: "18/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169891", name: "Mobile Phone", price: 90000, weight: 200, exp: "19/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169902", name: "Mobile Phone", price: 90000, weight: 200, exp: "20/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169913", name: "Mobile Phone", price: 90000, weight: 200, exp: "21/12/2026", cat: "Electronic", emoji: "📱" },
-            { id: "38678169924", name: "Coke", price: 10, weight: 200, exp: "22/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169935", name: "Coke", price: 10, weight: 200, exp: "23/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169946", name: "Coke", price: 10, weight: 200, exp: "24/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169950", name: "Coke", price: 10, weight: 200, exp: "25/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169961", name: "Coke", price: 10, weight: 200, exp: "26/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169972", name: "Coke", price: 10, weight: 200, exp: "27/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169983", name: "Coke", price: 10, weight: 200, exp: "28/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678169994", name: "Coke", price: 10, weight: 200, exp: "29/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678170005", name: "Coke", price: 10, weight: 200, exp: "30/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678170016", name: "Coke", price: 10, weight: 200, exp: "31/12/2026", cat: "Food", emoji: "🥤" },
-            { id: "38678170020", name: "Coke", price: 10, weight: 200, exp: "01/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170031", name: "Pepsi", price: 10, weight: 200, exp: "02/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170042", name: "Pepsi", price: 10, weight: 200, exp: "03/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170053", name: "Pepsi", price: 10, weight: 200, exp: "04/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170064", name: "Pepsi", price: 10, weight: 200, exp: "05/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170075", name: "Pepsi", price: 10, weight: 200, exp: "06/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170086", name: "Pepsi", price: 10, weight: 200, exp: "07/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170090", name: "Pepsi", price: 10, weight: 200, exp: "08/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170101", name: "Pepsi", price: 10, weight: 200, exp: "09/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170112", name: "Pepsi", price: 10, weight: 200, exp: "10/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170123", name: "Pepsi", price: 10, weight: 200, exp: "11/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170134", name: "Pepsi", price: 10, weight: 200, exp: "12/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170145", name: "Pepsi", price: 10, weight: 200, exp: "13/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170156", name: "Pepsi", price: 10, weight: 200, exp: "14/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170160", name: "Pepsi", price: 10, weight: 200, exp: "15/01/2027", cat: "Food", emoji: "🥤" },
-            { id: "38678170171", name: "Calculator", price: 135, weight: 90, exp: "16/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170182", name: "Calculator", price: 135, weight: 90, exp: "17/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170193", name: "Calculator", price: 135, weight: 90, exp: "18/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170204", name: "Calculator", price: 135, weight: 90, exp: "19/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170215", name: "Calculator", price: 135, weight: 90, exp: "20/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170226", name: "Calculator", price: 135, weight: 90, exp: "21/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170230", name: "Calculator", price: 135, weight: 90, exp: "22/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170241", name: "Calculator", price: 135, weight: 90, exp: "23/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170252", name: "Calculator", price: 135, weight: 90, exp: "24/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170263", name: "Calculator", price: 135, weight: 90, exp: "25/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170274", name: "Calculator", price: 135, weight: 90, exp: "26/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170285", name: "Calculator", price: 135, weight: 90, exp: "27/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170296", name: "Calculator", price: 135, weight: 90, exp: "28/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170300", name: "Calculator", price: 135, weight: 90, exp: "29/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170311", name: "Calculator", price: 135, weight: 90, exp: "30/01/2027", cat: "Study material", emoji: "🧮" },
-            { id: "38678170322", name: "Pen", price: 60, weight: 5, exp: "31/01/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170333", name: "Pen", price: 60, weight: 5, exp: "01/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170344", name: "Pen", price: 60, weight: 5, exp: "02/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170355", name: "Pen", price: 60, weight: 5, exp: "03/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170366", name: "Pen", price: 60, weight: 5, exp: "04/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170370", name: "Pen", price: 60, weight: 5, exp: "05/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170381", name: "Pen", price: 60, weight: 5, exp: "06/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170392", name: "Pen", price: 60, weight: 5, exp: "07/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170403", name: "Pen", price: 60, weight: 5, exp: "08/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170414", name: "Pen", price: 60, weight: 5, exp: "09/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170425", name: "Pen", price: 60, weight: 5, exp: "10/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170436", name: "Pen", price: 60, weight: 5, exp: "11/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170440", name: "Pen", price: 60, weight: 5, exp: "12/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170451", name: "Pen", price: 60, weight: 5, exp: "13/02/2027", cat: "Study material", emoji: "✏️" },
-            { id: "38678170462", name: "Pen", price: 60, weight: 5, exp: "14/02/2027", cat: "Study material", emoji: "✏️" }
-        ];
-
-        // CONVERT DATE HELPER FROM DD/MM/YYYY TO YYYY-MM-DD
-        function convertDateFormat(dateStr) {
-            if (!dateStr || !dateStr.includes('/')) return dateStr;
-            const parts = dateStr.split('/');
-            return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
-        }
-
-        // GENERATE FINAL PRODUCT DATABASE OBJECT
-        const productDatabase = {};
-        rawTrainingData.forEach(item => {
-            const formattedDate = convertDateFormat(item.exp);
-            productDatabase[item.id] = {
-                id: item.id,
-                name: item.name,
-                weight: item.weight,
-                price: item.price,
-                emoji: item.emoji,
-                expiryDate: formattedDate,
-                expiryStatus: "FRESH",
-                category: item.cat
-            };
-        });
+        const productDatabase = {
+            "38678169106": { id: "38678169106", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-01", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169110": { id: "38678169110", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-02", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169121": { id: "38678169121", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-03", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169132": { id: "38678169132", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-04", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169143": { id: "38678169143", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-05", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169154": { id: "38678169154", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-06", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169165": { id: "38678169165", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-07", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169176": { id: "38678169176", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-08", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169180": { id: "38678169180", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-09", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169191": { id: "38678169191", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-10", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169202": { id: "38678169202", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-11", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169213": { id: "38678169213", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-10-12", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169224": { id: "38678169224", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-13", expiryStatus: "FRESH", category: "Food" },
+            "38678169235": { id: "38678169235", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-14", expiryStatus: "FRESH", category: "Food" },
+            "38678169246": { id: "38678169246", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-15", expiryStatus: "FRESH", category: "Food" },
+            "38678169250": { id: "38678169250", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-16", expiryStatus: "FRESH", category: "Food" },
+            "38678169261": { id: "38678169261", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-17", expiryStatus: "FRESH", category: "Food" },
+            "38678169272": { id: "38678169272", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-18", expiryStatus: "FRESH", category: "Food" },
+            "38678169283": { id: "38678169283", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-19", expiryStatus: "FRESH", category: "Food" },
+            "38678169294": { id: "38678169294", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-20", expiryStatus: "FRESH", category: "Food" },
+            "38678169305": { id: "38678169305", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-21", expiryStatus: "FRESH", category: "Food" },
+            "38678169316": { id: "38678169316", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-22", expiryStatus: "FRESH", category: "Food" },
+            "38678169320": { id: "38678169320", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-23", expiryStatus: "FRESH", category: "Food" },
+            "38678169331": { id: "38678169331", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-24", expiryStatus: "FRESH", category: "Food" },
+            "38678169342": { id: "38678169342", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-25", expiryStatus: "FRESH", category: "Food" },
+            "38678169353": { id: "38678169353", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-26", expiryStatus: "FRESH", category: "Food" },
+            "38678169364": { id: "38678169364", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-27", expiryStatus: "FRESH", category: "Food" },
+            "38678169375": { id: "38678169375", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-28", expiryStatus: "FRESH", category: "Food" },
+            "38678169386": { id: "38678169386", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-29", expiryStatus: "FRESH", category: "Food" },
+            "38678169390": { id: "38678169390", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-30", expiryStatus: "FRESH", category: "Food" },
+            "38678169401": { id: "38678169401", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-10-31", expiryStatus: "FRESH", category: "Food" },
+            "38678169412": { id: "38678169412", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-11-01", expiryStatus: "FRESH", category: "Food" },
+            "38678169423": { id: "38678169423", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-11-02", expiryStatus: "FRESH", category: "Food" },
+            "38678169434": { id: "38678169434", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-11-03", expiryStatus: "FRESH", category: "Food" },
+            "38678169445": { id: "38678169445", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-11-04", expiryStatus: "FRESH", category: "Food" },
+            "38678169456": { id: "38678169456", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-11-05", expiryStatus: "FRESH", category: "Food" },
+            "38678169460": { id: "38678169460", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-11-06", expiryStatus: "FRESH", category: "Food" },
+            "38678169471": { id: "38678169471", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-07", expiryStatus: "FRESH", category: "Study material" },
+            "38678169482": { id: "38678169482", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-08", expiryStatus: "FRESH", category: "Study material" },
+            "38678169493": { id: "38678169493", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-09", expiryStatus: "FRESH", category: "Study material" },
+            "38678169504": { id: "38678169504", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-10", expiryStatus: "FRESH", category: "Study material" },
+            "38678169515": { id: "38678169515", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-11", expiryStatus: "FRESH", category: "Study material" },
+            "38678169526": { id: "38678169526", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-12", expiryStatus: "FRESH", category: "Study material" },
+            "38678169530": { id: "38678169530", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-13", expiryStatus: "FRESH", category: "Study material" },
+            "38678169541": { id: "38678169541", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-14", expiryStatus: "FRESH", category: "Study material" },
+            "38678169552": { id: "38678169552", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-15", expiryStatus: "FRESH", category: "Study material" },
+            "38678169563": { id: "38678169563", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-16", expiryStatus: "FRESH", category: "Study material" },
+            "38678169574": { id: "38678169574", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-17", expiryStatus: "FRESH", category: "Study material" },
+            "38678169585": { id: "38678169585", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-18", expiryStatus: "FRESH", category: "Study material" },
+            "38678169596": { id: "38678169596", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-19", expiryStatus: "FRESH", category: "Study material" },
+            "38678169600": { id: "38678169600", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-20", expiryStatus: "FRESH", category: "Study material" },
+            "38678169611": { id: "38678169611", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2026-11-21", expiryStatus: "FRESH", category: "Study material" },
+            "38678169622": { id: "38678169622", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-22", expiryStatus: "FRESH", category: "Study material" },
+            "38678169633": { id: "38678169633", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-23", expiryStatus: "FRESH", category: "Study material" },
+            "38678169644": { id: "38678169644", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-24", expiryStatus: "FRESH", category: "Study material" },
+            "38678169655": { id: "38678169655", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-25", expiryStatus: "FRESH", category: "Study material" },
+            "38678169666": { id: "38678169666", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-26", expiryStatus: "FRESH", category: "Study material" },
+            "38678169670": { id: "38678169670", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-27", expiryStatus: "FRESH", category: "Study material" },
+            "38678169681": { id: "38678169681", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-28", expiryStatus: "FRESH", category: "Study material" },
+            "38678169692": { id: "38678169692", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-29", expiryStatus: "FRESH", category: "Study material" },
+            "38678169703": { id: "38678169703", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-11-30", expiryStatus: "FRESH", category: "Study material" },
+            "38678169714": { id: "38678169714", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-01", expiryStatus: "FRESH", category: "Study material" },
+            "38678169725": { id: "38678169725", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-02", expiryStatus: "FRESH", category: "Study material" },
+            "38678169736": { id: "38678169736", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-03", expiryStatus: "FRESH", category: "Study material" },
+            "38678169740": { id: "38678169740", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-04", expiryStatus: "FRESH", category: "Study material" },
+            "38678169751": { id: "38678169751", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-05", expiryStatus: "FRESH", category: "Study material" },
+            "38678169762": { id: "38678169762", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-06", expiryStatus: "FRESH", category: "Study material" },
+            "38678169773": { id: "38678169773", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-07", expiryStatus: "FRESH", category: "Study material" },
+            "38678169784": { id: "38678169784", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-08", expiryStatus: "FRESH", category: "Study material" },
+            "38678169795": { id: "38678169795", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2026-12-09", expiryStatus: "FRESH", category: "Study material" },
+            "38678169806": { id: "38678169806", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-10", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169810": { id: "38678169810", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-11", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169821": { id: "38678169821", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-12", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169832": { id: "38678169832", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-13", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169843": { id: "38678169843", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-14", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169854": { id: "38678169854", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-15", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169865": { id: "38678169865", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-16", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169876": { id: "38678169876", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-17", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169880": { id: "38678169880", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-18", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169891": { id: "38678169891", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-19", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169902": { id: "38678169902", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-20", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169913": { id: "38678169913", name: "Mobile Phone", weight: 200, price: 90000.0, emoji: "📱", expiryDate: "2026-12-21", expiryStatus: "FRESH", category: "Electronic" },
+            "38678169924": { id: "38678169924", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-22", expiryStatus: "FRESH", category: "Food" },
+            "38678169935": { id: "38678169935", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-23", expiryStatus: "FRESH", category: "Food" },
+            "38678169946": { id: "38678169946", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-24", expiryStatus: "FRESH", category: "Food" },
+            "38678169950": { id: "38678169950", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-25", expiryStatus: "FRESH", category: "Food" },
+            "38678169961": { id: "38678169961", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-26", expiryStatus: "FRESH", category: "Food" },
+            "38678169972": { id: "38678169972", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-27", expiryStatus: "FRESH", category: "Food" },
+            "38678169983": { id: "38678169983", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-28", expiryStatus: "FRESH", category: "Food" },
+            "38678169994": { id: "38678169994", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-29", expiryStatus: "FRESH", category: "Food" },
+            "38678170005": { id: "38678170005", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-30", expiryStatus: "FRESH", category: "Food" },
+            "38678170016": { id: "38678170016", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2026-12-31", expiryStatus: "FRESH", category: "Food" },
+            "38678170020": { id: "38678170020", name: "Coke", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-01", expiryStatus: "FRESH", category: "Food" },
+            "38678170031": { id: "38678170031", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-02", expiryStatus: "FRESH", category: "Food" },
+            "38678170042": { id: "38678170042", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-03", expiryStatus: "FRESH", category: "Food" },
+            "38678170053": { id: "38678170053", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-04", expiryStatus: "FRESH", category: "Food" },
+            "38678170064": { id: "38678170064", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-05", expiryStatus: "FRESH", category: "Food" },
+            "38678170075": { id: "38678170075", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-06", expiryStatus: "FRESH", category: "Food" },
+            "38678170086": { id: "38678170086", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-07", expiryStatus: "FRESH", category: "Food" },
+            "38678170090": { id: "38678170090", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-08", expiryStatus: "FRESH", category: "Food" },
+            "38678170101": { id: "38678170101", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-09", expiryStatus: "FRESH", category: "Food" },
+            "38678170112": { id: "38678170112", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-10", expiryStatus: "FRESH", category: "Food" },
+            "38678170123": { id: "38678170123", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-11", expiryStatus: "FRESH", category: "Food" },
+            "38678170134": { id: "38678170134", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-12", expiryStatus: "FRESH", category: "Food" },
+            "38678170145": { id: "38678170145", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-13", expiryStatus: "FRESH", category: "Food" },
+            "38678170156": { id: "38678170156", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-14", expiryStatus: "FRESH", category: "Food" },
+            "38678170160": { id: "38678170160", name: "Pepsi", weight: 200, price: 10.0, emoji: "🥤", expiryDate: "2027-01-15", expiryStatus: "FRESH", category: "Food" },
+            "38678170171": { id: "38678170171", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-16", expiryStatus: "FRESH", category: "Study material" },
+            "38678170182": { id: "38678170182", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-17", expiryStatus: "FRESH", category: "Study material" },
+            "38678170193": { id: "38678170193", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-18", expiryStatus: "FRESH", category: "Study material" },
+            "38678170204": { id: "38678170204", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-19", expiryStatus: "FRESH", category: "Study material" },
+            "38678170215": { id: "38678170215", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-20", expiryStatus: "FRESH", category: "Study material" },
+            "38678170226": { id: "38678170226", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-21", expiryStatus: "FRESH", category: "Study material" },
+            "38678170230": { id: "38678170230", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-22", expiryStatus: "FRESH", category: "Study material" },
+            "38678170241": { id: "38678170241", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-23", expiryStatus: "FRESH", category: "Study material" },
+            "38678170252": { id: "38678170252", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-24", expiryStatus: "FRESH", category: "Study material" },
+            "38678170263": { id: "38678170263", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-25", expiryStatus: "FRESH", category: "Study material" },
+            "38678170274": { id: "38678170274", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-26", expiryStatus: "FRESH", category: "Study material" },
+            "38678170285": { id: "38678170285", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-27", expiryStatus: "FRESH", category: "Study material" },
+            "38678170296": { id: "38678170296", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-28", expiryStatus: "FRESH", category: "Study material" },
+            "38678170300": { id: "38678170300", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-29", expiryStatus: "FRESH", category: "Study material" },
+            "38678170311": { id: "38678170311", name: "Calculator", weight: 90, price: 135.0, emoji: "🔢", expiryDate: "2027-01-30", expiryStatus: "FRESH", category: "Study material" },
+            "38678170322": { id: "38678170322", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-01-31", expiryStatus: "FRESH", category: "Study material" },
+            "38678170333": { id: "38678170333", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-01", expiryStatus: "FRESH", category: "Study material" },
+            "38678170344": { id: "38678170344", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-02", expiryStatus: "FRESH", category: "Study material" },
+            "38678170355": { id: "38678170355", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-03", expiryStatus: "FRESH", category: "Study material" },
+            "38678170366": { id: "38678170366", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-04", expiryStatus: "FRESH", category: "Study material" },
+            "38678170370": { id: "38678170370", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-05", expiryStatus: "FRESH", category: "Study material" },
+            "38678170381": { id: "38678170381", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-06", expiryStatus: "FRESH", category: "Study material" },
+            "38678170392": { id: "38678170392", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-07", expiryStatus: "FRESH", category: "Study material" },
+            "38678170403": { id: "38678170403", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-08", expiryStatus: "FRESH", category: "Study material" },
+            "38678170414": { id: "38678170414", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-09", expiryStatus: "FRESH", category: "Study material" },
+            "38678170425": { id: "38678170425", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-10", expiryStatus: "FRESH", category: "Study material" },
+            "38678170436": { id: "38678170436", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-11", expiryStatus: "FRESH", category: "Study material" },
+            "38678170440": { id: "38678170440", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-12", expiryStatus: "FRESH", category: "Study material" },
+            "38678170451": { id: "38678170451", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-13", expiryStatus: "FRESH", category: "Study material" },
+            "38678170462": { id: "38678170462", name: "Pen", weight: 5, price: 60.0, emoji: "✏️", expiryDate: "2027-02-14", expiryStatus: "FRESH", category: "Study material" }
+        };
 
         let cart = [];
         let simulateMismatch = false;
@@ -946,7 +850,7 @@
         let itemToDeleteId = null;
         let pendingNearExpiryProduct = null;
 
-        // GLOBAL HARDWARE BARCODE SCANNER KEYBOARD LISTENER (HID MODE)
+        // HARDWARE BARCODE READER LISTENER (Global Keyboard Events)
         window.addEventListener('keydown', (e) => {
             if (e.target.tagName === 'INPUT' && e.target.id !== 'manualCodeInput') return;
             
@@ -974,7 +878,7 @@
             } else {
                 camBox.classList.add('hidden');
                 hwBox.classList.remove('hidden');
-                btn.innerHTML = `<i class="fa-solid fa-camera"></i> Camera Mode`;
+                btn.innerHTML = `<i class="fa-solid fa-camera"></i> Backup Camera`;
                 stopCameraScanner();
             }
         }
@@ -983,13 +887,6 @@
             if (isScannerBusy || isScannerRunning) return;
             isScannerBusy = true;
             const overlay = document.getElementById('scanLogoOverlay');
-
-            if (typeof Html5Qrcode === 'undefined') {
-                isScannerBusy = false;
-                alert("Camera library not loaded. Please use your hardware barcode scanner.");
-                return;
-            }
-
             if (overlay) overlay.classList.add('hidden');
 
             try {
@@ -1009,7 +906,6 @@
                 );
                 isScannerRunning = true;
             } catch (err) {
-                console.error(err);
                 if (overlay) overlay.classList.remove('hidden');
             } finally {
                 isScannerBusy = false;
@@ -1032,16 +928,16 @@
                 product = {
                     id: code,
                     name: "Scanned Item",
-                    weight: 150,
-                    price: 99.00,
+                    weight: 100,
+                    price: 50.0,
                     emoji: "📦",
                     expiryDate: "2027-12-31",
                     expiryStatus: "FRESH",
-                    category: "General Goods"
+                    category: "General"
                 };
             }
 
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = "2026-12-02";
             let actualStatus = product.expiryStatus;
             
             if (product.expiryDate < todayStr) {
@@ -1068,7 +964,7 @@
 
         function isNearExpiryDate(dateStr) {
             const exp = new Date(dateStr);
-            const today = new Date();
+            const today = new Date("2026-12-02");
             const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
             return diffDays >= 0 && diffDays <= 7;
         }
@@ -1090,6 +986,7 @@
             });
 
             updateCartDisplay();
+            highlightMapRackForCategory(product.category);
         }
 
         function showExpiredModal(product) {
@@ -1128,7 +1025,6 @@
             }
         }
 
-        // UPDATED: DISPLAYS ONLY THE PRODUCT NAME WITHOUT ID IN CART TABLE
         function updateCartDisplay() {
             const tbody = document.getElementById('cartTableBody');
             if (!tbody) return;
@@ -1140,7 +1036,7 @@
                             <div class="w-16 h-16 rounded-2xl bg-amber-100 border-3 border-slate-900 mx-auto mb-3 flex items-center justify-center text-2xl text-slate-900 shadow-[3px_3px_0px_#0F172A]">
                                 <i class="fa-solid fa-cart-arrow-down"></i>
                             </div>
-                            Your shopping cart is empty. Scan items with your barcode reader.
+                            Your cart is empty. Scan product barcodes using your hardware reader.
                         </td>
                     </tr>
                 `;
@@ -1181,7 +1077,46 @@
 
             document.getElementById('totalWeightDisplay').textContent = totalWeight >= 1000 ? (totalWeight / 1000).toFixed(2) + ' kg' : totalWeight + ' g';
             document.getElementById('totalPriceDisplay').textContent = '₹' + totalPrice.toFixed(2);
-            document.getElementById('itemCountBadge').textContent = cart.length + ' ITEMS';
+            document.getElementById('itemCountBadge').textContent = cart.length + (cart.length === 1 ? ' ITEM' : ' ITEMS');
+        }
+
+        // STORE MAP MAPPER
+        function selectMapItem(name, pathText, rackId) {
+            playAudioEffect('scan');
+            document.getElementById('mapSelectedProductName').innerHTML = `<i class="fa-solid fa-location-crosshairs text-brandRed"></i> ${name}`;
+            document.getElementById('mapSelectedProductPath').textContent = pathText;
+
+            document.querySelectorAll('.store-rack').forEach(r => {
+                r.classList.remove('ring-4', 'ring-brandYellow', 'scale-105');
+            });
+
+            const target = document.getElementById(rackId);
+            if (target) {
+                target.classList.add('ring-4', 'ring-brandYellow', 'scale-105');
+            }
+        }
+
+        function highlightMapRackForCategory(catKey) {
+            if (catKey === 'Electronic') {
+                selectMapItem('Mobile Phone', 'Electronic › Row 1 (Aisle 1)', 'rack-electronics');
+            } else if (catKey === 'Food') {
+                selectMapItem('Coke & Pepsi', 'Food › Row 2 (Aisle 2)', 'rack-food');
+            } else if (catKey === 'Study material') {
+                selectMapItem('Calculator & Pen', 'Study material › Row 3 (Aisle 3)', 'rack-study');
+            }
+        }
+
+        function highlightMapCategory(catKey) {
+            document.querySelectorAll('.map-cat-btn').forEach(btn => {
+                btn.className = "map-cat-btn pop-btn bg-white text-slate-900 font-heading font-bold px-3.5 py-1.5 rounded-xl text-xs";
+            });
+
+            const activeBtn = document.getElementById('catBtn-' + (catKey === 'Study material' ? 'Study' : catKey));
+            if (activeBtn) {
+                activeBtn.className = "map-cat-btn pop-btn bg-slate-900 text-brandYellow font-heading font-black px-3.5 py-1.5 rounded-xl text-xs shadow-[3px_3px_0px_#0F172A]";
+            }
+
+            highlightMapRackForCategory(catKey === 'all' ? 'Electronic' : catKey);
         }
 
         function playAudioEffect(type) {
@@ -1204,10 +1139,7 @@
             else if (pageKey === 'admin') {
                 document.getElementById('pageAdmin').classList.remove('hidden');
                 renderAdminCatalogTable();
-            } else if (pageKey === 'map') {
-                document.getElementById('pageMap').classList.remove('hidden');
-                highlightMapCategory('all');
-            }
+            } else if (pageKey === 'map') document.getElementById('pageMap').classList.remove('hidden');
         }
 
         function goToWeightCheck() {
@@ -1241,37 +1173,8 @@
             } catch (e) {}
         }
 
-        function confirmPaymentSuccess() {
-            const receiptItemsList = document.getElementById('receiptItemsList');
-            if (receiptItemsList) {
-                receiptItemsList.innerHTML = '';
-                let totalWeight = 0;
-                let totalPrice = 0;
-
-                cart.forEach(item => {
-                    totalWeight += item.weight;
-                    totalPrice += item.price;
-                    const itemRow = document.createElement('div');
-                    itemRow.className = "flex justify-between text-xs";
-                    itemRow.innerHTML = `
-                        <span>${item.emoji} ${item.name}</span>
-                        <span class="text-brandRed font-black">₹${item.price.toFixed(2)}</span>
-                    `;
-                    receiptItemsList.appendChild(itemRow);
-                });
-
-                document.getElementById('receiptTotalItems').textContent = cart.length;
-                document.getElementById('receiptTotalWeight').textContent = totalWeight + 'g';
-                document.getElementById('receiptTotalPrice').textContent = '₹' + totalPrice.toFixed(2);
-            }
-            switchPage('receipt');
-        }
-
-        function resetWholeSystem() {
-            cart = [];
-            updateCartDisplay();
-            switchPage('cart');
-        }
+        function confirmPaymentSuccess() { switchPage('receipt'); }
+        function resetWholeSystem() { cart = []; updateCartDisplay(); switchPage('cart'); }
 
         function openClearModal() { if(cart.length) document.getElementById('clearModal').classList.remove('hidden'); }
         function closeClearModal() { document.getElementById('clearModal').classList.add('hidden'); }
@@ -1293,6 +1196,7 @@
             document.getElementById('infoModalCategory').textContent = item.category || 'General';
             document.getElementById('infoModalWeight').textContent = item.weight + 'g';
             document.getElementById('infoModalPrice').textContent = '₹' + item.price.toFixed(2);
+            document.getElementById('infoModalExpiry').textContent = item.expiryDate;
             document.getElementById('productInfoModal').classList.remove('hidden');
         }
         function closeProductInfoModal() { document.getElementById('productInfoModal').classList.add('hidden'); }
@@ -1364,57 +1268,14 @@
             e.preventDefault();
             const id = document.getElementById('adminBarcode').value.trim();
             const name = document.getElementById('adminName').value.trim();
-            const emoji = document.getElementById('adminEmoji').value.trim() || "📦";
             const weight = parseInt(document.getElementById('adminWeight').value);
             const price = parseFloat(document.getElementById('adminPrice').value);
             const expiryDate = document.getElementById('adminExpiryDate').value;
-            const category = document.getElementById('adminCategory').value;
 
-            productDatabase[id] = { id, name, weight, price, emoji, expiryDate, category, expiryStatus: 'FRESH' };
-            alert(`Added product #${id} to store catalog!`);
+            productDatabase[id] = { id, name, weight, price, emoji: "📦", expiryDate, category: "General", expiryStatus: 'FRESH' };
+            alert(`Added product #${id} to catalog!`);
             document.getElementById('addNewProductForm').reset();
             renderAdminCatalogTable();
-        }
-
-        // STORE MAP NAVIGATION & SELECTION HANDLERS
-        function selectMapItem(name, pathText, rackId) {
-            playAudioEffect('scan');
-            document.getElementById('mapSelectedProductName').innerHTML = `<i class="fa-solid fa-location-crosshairs text-brandRed"></i> ${name}`;
-            document.getElementById('mapSelectedProductPath').textContent = pathText;
-
-            document.querySelectorAll('.store-rack').forEach(r => {
-                r.classList.remove('ring-4', 'ring-brandYellow', 'scale-105', 'shadow-lg');
-            });
-
-            const target = document.getElementById(rackId);
-            if (target) {
-                target.classList.add('ring-4', 'ring-brandYellow', 'scale-105', 'shadow-lg');
-            }
-        }
-
-        function highlightMapCategory(catKey) {
-            playAudioEffect('scan');
-            if (catKey === 'Electronic') {
-                selectMapItem('Mobile Phone Section', 'Electronic › Row 1 (Aisle A)', 'rack-electronics');
-            } else if (catKey === 'Food') {
-                selectMapItem('Coke & Pepsi Section', 'Food › Row 2 (Aisle B)', 'rack-food');
-            } else if (catKey === 'Study material') {
-                selectMapItem('Pen & Calculator Section', 'Study material › Row 3 (Aisle C)', 'rack-study');
-            } else {
-                selectMapItem('Store General Overview', 'Main Central Navigation Hub', 'rack-electronics');
-            }
-        }
-
-        function handleMapSearch(query) {
-            const q = query.toLowerCase().trim();
-            if (!q) return;
-            if (q.includes('phone') || q.includes('mobile') || q.includes('electronic')) {
-                highlightMapCategory('Electronic');
-            } else if (q.includes('coke') || q.includes('pepsi') || q.includes('food') || q.includes('drink')) {
-                highlightMapCategory('Food');
-            } else if (q.includes('pen') || q.includes('calc') || q.includes('study')) {
-                highlightMapCategory('Study material');
-            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
